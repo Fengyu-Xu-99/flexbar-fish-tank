@@ -1,0 +1,64 @@
+{
+    "name": "Fish Tank",
+    "uuid": "com.fengyu.fish_tank",
+    "version": "0.1.0",
+    "author": "Fengyu-Xu-99",
+    "entry": "backend/plugin.cjs",
+    "description": "An animated aquarium across the whole Flexbar: one fish per Claude Code session, weather, visitors, music. Tap to see the session names.",
+    "repo": "https://github.com/Fengyu-Xu-99/flexbar-fish-tank",
+    "sdk": {
+        "version": "1.0.0"
+    },
+    "software": {
+        "minimumVersion": "1.0.0"
+    },
+    "os": [
+        {
+            "platform": "mac",
+            "minimumVersion": "10.15"
+        }
+    ],
+    "device": [
+        {
+            "name": "flexbar",
+            "version": "1.0.0"
+        }
+    ],
+    "keyLibrary": {
+        "title": "$PluginName",
+        "style": {
+            "icon": "mdi mdi-fish"
+        },
+        "children": [
+            {
+                "title": "$Tank.Title",
+                "tip": "$Tank.Tip",
+                "cid": "com.fengyu.fish_tank.tank",
+                "config": {
+                    "keyType": "default",
+                    "clickable": true
+                },
+                "style": {
+                    "icon": "mdi mdi-fish",
+                    "width": 2170
+                },
+                "data": {
+                    "theme": "auto"
+                }
+            }
+        ]
+    },
+    "local": {
+        "en": {
+            "PluginName": "Fish Tank",
+            "Tank": {
+                "Title": "Fish Tank",
+                "Tip": "Full-width animated aquarium: one fish per Claude Code session, day and night, weather, visitors, music.",
+                "UI": {
+                    "theme": "Theme",
+                    "themeHint": "Applies the next time the page loads: swipe away and back."
+                }
+            }
+        }
+    }
+}

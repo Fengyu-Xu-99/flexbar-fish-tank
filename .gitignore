@@ -1,0 +1,9 @@
+node_modules
+logs
+.vscode
+.env
+yarn.lock
+com.fengyu.fish_tank.plugin/backend
+com.fengyu.fish_tank.plugin/config.json
+*.flexplugin
+preview*.png

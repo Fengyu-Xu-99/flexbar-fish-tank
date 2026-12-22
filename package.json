@@ -1,0 +1,53 @@
+{
+  "name": "flexbar-fish-tank",
+  "version": "0.1.0",
+  "description": "An animated aquarium across the whole Flexbar, one fish per Claude Code session",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/patch-flexcli.mjs",
+    "build": "rollup -c && rm -rf com.fengyu.fish_tank.plugin/backend/node_modules && mkdir -p com.fengyu.fish_tank.plugin/backend/node_modules/@napi-rs && cp -R node_modules/@napi-rs/canvas node_modules/@napi-rs/canvas-darwin-arm64 com.fengyu.fish_tank.plugin/backend/node_modules/@napi-rs/",
+    "check": "node --test \"src/*.test.ts\"",
+    "preview": "node src/preview.ts",
+    "dev": "npm-run-all plugin:unlink plugin:kill-strays plugin:link -p plugin:watch plugin:debug",
+    "plugin:kill-strays": "node scripts/kill-strays.mjs",
+    "plugin:watch": "rollup -c -w --watch.onEnd=\"npm run plugin:restart\"",
+    "plugin:unlink": "flexcli plugin unlink --uuid com.fengyu.fish_tank --silent",
+    "plugin:link": "flexcli plugin link --path com.fengyu.fish_tank.plugin --uuid com.fengyu.fish_tank --start false",
+    "plugin:restart": "npm run plugin:unlink && npm run plugin:kill-strays && npm run plugin:link",
+    "plugin:debug": "flexcli plugin debug --uuid=com.fengyu.fish_tank",
+    "plugin:validate": "flexcli plugin validate --path com.fengyu.fish_tank.plugin",
+    "plugin:pack": "flexcli plugin pack --path com.fengyu.fish_tank.plugin",
+    "plugin:install": "flexcli plugin install --path ./com.fengyu.fish_tank.flexplugin --force",
+    "format": "eslint --fix \"src/**/*.ts\""
+  },
+  "dependencies": {
+    "@eniac/flexdesigner": "^1.0.1",
+    "@napi-rs/canvas": "^0.1.52"
+  },
+  "devDependencies": {
+    "@eniac/flexcli": "^1.0.6",
+    "@eslint/js": "^9.26.0",
+    "@rollup/plugin-commonjs": "^28.0.0",
+    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^15.2.2",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-typescript": "^12.1.2",
+    "@types/node": "^22.15.3",
+    "@typescript-eslint/eslint-plugin": "^8.32.0",
+    "@typescript-eslint/parser": "^8.32.0",
+    "eslint": "^9.26.0",
+    "eslint-config-prettier": "^10.1.2",
+    "eslint-import-resolver-typescript": "^4.3.4",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-prettier": "^5.4.0",
+    "eslint-plugin-unused-imports": "^4.1.4",
+    "glob": "^11.0.1",
+    "npm-run-all": "^4.1.5",
+    "prettier": "^3.5.3",
+    "rollup": "^4.0.2",
+    "tslib": "^2.8.1",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.32.0"
+  }
+}
