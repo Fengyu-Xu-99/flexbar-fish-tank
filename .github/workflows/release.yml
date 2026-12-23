@@ -1,6 +1,6 @@
 # Builds and attaches the .flexplugin when a version tag is pushed.
 # FlexGate expects the tag to equal manifest.json's version, so the job
-# checks that first. macOS Apple Silicon runner: the build vendors the
+# checks that first. macos-latest is Apple Silicon, which the build needs: it vendors the
 # darwin-arm64 canvas binary.
 name: Release
 on:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 jobs:
   release:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
