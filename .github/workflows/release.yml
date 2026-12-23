@@ -1,7 +1,8 @@
 # Builds and attaches the .flexplugin when a version tag is pushed.
 # FlexGate expects the tag to equal manifest.json's version, so the job
-# checks that first. macos-latest is Apple Silicon, which the build needs: it vendors the
-# darwin-arm64 canvas binary.
+# checks that first. Ubuntu runner: macOS arm64 runners queue for ages, and
+# nothing here needs a Mac except the darwin-arm64 canvas binary the build
+# vendors, which npm pack fetches for any platform.
 name: Release
 on:
   push:
@@ -10,7 +11,7 @@ permissions:
   contents: write
 jobs:
   release:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,6 +19,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Vendor the Apple Silicon canvas binary
+        run: |
+          v=$(node -p "require('@napi-rs/canvas/package.json').version")
+          npm pack "@napi-rs/canvas-darwin-arm64@$v" --pack-destination /tmp
+          mkdir -p node_modules/@napi-rs/canvas-darwin-arm64
+          tar xzf "/tmp/napi-rs-canvas-darwin-arm64-$v.tgz" --strip-components=1 -C node_modules/@napi-rs/canvas-darwin-arm64
       - name: Tag must match manifest version
         run: |
           v=$(node -p "require('./com.fengyu.fish_tank.plugin/manifest.json').version")
