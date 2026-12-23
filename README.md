@@ -3,6 +3,14 @@
 An animated aquarium across the whole [ENIAC Flexbar](https://www.eniacelec.com/products/flexbar),
 with one fish per Claude Code session.
 
+![Both themes: fish swim, a tap shows the session names, a shark passes](docs/demo.gif)
+
+Needs a Mac with Apple Silicon, a Flexbar with FlexDesigner, and [Claude Code](https://code.claude.com) with
+the session hooks from [claude-code-mac-notify](https://github.com/Fengyu-Xu-99/claude-code-mac-notify)
+(`install-menu.sh`), which write the per-session state the tank reads. Without the hooks, only
+sessions from the Claude desktop app show up. Everything stays on your Mac; the only network call
+is the public NWS weather forecast.
+
 - **One fish per session.** Every Claude Code session on this Mac (terminal hooks and the
   desktop app) is a fish. Colour is status: green working, blue finished and waiting for
   review, yellow needs your answer or a permission, gray idle. Waiting and review are
@@ -22,6 +30,10 @@ with one fish per Claude Code session.
 
 ## Install
 
+Download `com.fengyu.fish_tank.flexplugin` from the
+[latest release](https://github.com/Fengyu-Xu-99/flexbar-fish-tank/releases/latest) and
+import it in FlexDesigner, or build it yourself:
+
 ```sh
 npm install
 npm run build
@@ -38,6 +50,7 @@ and back).
 ```sh
 npm run check      # node --test: simulation, state, weather, music, daylight
 npm run preview    # preview.png: both themes, frames, tap, visitors, weather, dusk, zoom
+npm run demo       # docs/demo.gif for this README
 npm run build      # rollup, then vendor @napi-rs/canvas into the plugin backend
 npm run plugin:validate
 node src/soak.ts 20000   # render soak; run one at a time, it is CPU heavy
@@ -57,5 +70,10 @@ are broken in FlexDesigner 2.2.5.
 The backend ships its own copy of `@napi-rs/canvas` so it never depends on the one
 bundled with FlexDesigner. Never copy one canvas onto another per frame: that call leaks
 about 0.4 MB each in canvas 0.1.100.
+
+## Release
+
+Bump `version` in `manifest.json` and `package.json`, commit, then push a tag with the same
+number. The workflow builds on a macOS runner and attaches the `.flexplugin` to the release.
 
 macOS only, because that is what it was built and tested on.
